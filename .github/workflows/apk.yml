@@ -23,4 +23,6 @@ jobs:
           cp app/build/outputs/apk/gerador/release/app-gerador-release.apk delux-m800-gerador-de-chave.apk
       - name: Publicar APK
         env:
-          GH_TOKEN: ${{ github.token }
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ github.run_number }}" delux-m800.apk delux-m800-previa.apk delux-m800-gerador-de-chave.apk --title "Delux M800 Mini Pro" --notes "APK para Android"
