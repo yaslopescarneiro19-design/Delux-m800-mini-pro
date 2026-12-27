@@ -1,0 +1,26 @@
+name: APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compilar
+        run: |
+          unzip -o "$(ls -t *.zip | head -1)"
+          gradle assembleRelease
+          cp app/build/outputs/apk/normal/release/app-normal-release.apk delux-m800.apk
+          cp app/build/outputs/apk/previa/release/app-previa-release.apk delux-m800-previa.apk
+          cp app/build/outputs/apk/gerador/release/app-gerador-release.apk delux-m800-gerador-de-chave.apk
+      - name: Publicar APK
+        env:
+          GH_TOKEN: ${{ github.token }
